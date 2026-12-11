@@ -91,3 +91,37 @@ jobs:
           echo '```' >> $GITHUB_STEP_SUMMARY
           grep -E "(RAM|ROM|Memory)" build.log | tail -5 >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
+  validate-min-version:
+    name: Validate ${{ matrix.config }} on minimum ESPHome
+    runs-on: ubuntu-latest
+    env:
+      # Keep in sync with "Minimum ESPHome version" in README.md
+      MIN_ESPHOME_VERSION: "2026.7.0"
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - cpu_temp_esp32.yaml
+          - cpu_temp_esp32_nimble.yaml
+          - two_gang_switch_esp32.yaml
+          - two_gang_switch_nrf52.yaml
+          - esp32_devkit_basic.yaml
+          - bthome_receiver_bluedroid.yaml
+          - bthome_receiver_nimble.yaml
+          - cpu_temp_receiver.yaml
+          - weather_display_t5_47.yaml
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Dummy secrets for CI
+        run: |
+          cat > secrets.yaml <<'EOF'
+          wifi_ssid: "ci-dummy"
+          wifi_password: "ci-dummy-password"
+          EOF
+      - name: Validate ${{ matrix.config }}
+        run: pipx run --spec "esphome==${MIN_ESPHOME_VERSION}" esphome config ${{ matrix.config }}
