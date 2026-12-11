@@ -17,4 +17,4 @@ docs/.astro/
 
 # Bun
 bun.lockb
-secret.yaml
+secret.yaml.pytest_cache/

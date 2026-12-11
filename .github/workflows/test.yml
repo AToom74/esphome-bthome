@@ -1,0 +1,39 @@
+# Unit tests for the Python side of the components
+name: Tests
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - 'components/**'
+      - 'tests/**'
+      - 'requirements_test.txt'
+      - '.github/workflows/test.yml'
+  pull_request:
+    branches: ["main"]
+    paths:
+      - 'components/**'
+      - 'tests/**'
+      - 'requirements_test.txt'
+      - '.github/workflows/test.yml'
+  workflow_dispatch:
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements_test.txt
+      - name: Install
+        run: pip install -r requirements_test.txt
+      - name: Run tests
+        run: python -m pytest tests -q
