@@ -4,7 +4,13 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: bun
     directory: /docs
     schedule:
       interval: monthly
+    groups:
+      docs:
+        patterns: ["*"]
