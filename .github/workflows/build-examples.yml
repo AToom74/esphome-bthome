@@ -51,7 +51,7 @@ jobs:
           wifi_password: "ci-dummy-password"
           EOF
       - name: Cache PlatformIO
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.platformio
           key: pio-esp32-${{ matrix.config }}-${{ hashFiles('components/**') }}
@@ -79,7 +79,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Cache PlatformIO
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.platformio
           key: pio-nrf52-${{ matrix.config }}-${{ hashFiles('components/**') }}
