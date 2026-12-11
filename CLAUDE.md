@@ -23,6 +23,12 @@ esphome compile two_gang_switch_nrf52.yaml  # Compile nRF52 firmware
 esphome run <config>.yaml                # Compile and upload
 ```
 
+### Tests (Python config validation)
+```bash
+pip install -r requirements_test.txt
+python -m pytest tests -q
+```
+
 ### Documentation (Astro/Starlight)
 ```bash
 cd docs
