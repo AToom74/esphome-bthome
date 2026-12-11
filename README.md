@@ -41,7 +41,7 @@ bthome:
 
 ## Documentation
 
-Full documentation for this fork, including fork-specific behavior (nRF52 advertisement offset, encryption byte order, deep sleep) covered by the *Fixes in this fork* table above, is available on this fork's docs site:
+Full documentation for this fork, including fork-specific behavior (nRF52 advertisement offset, encryption byte order, deep sleep) is available on this fork's docs site:
 
 - [Getting Started](https://atoom74.github.io/esphome-bthome/getting-started/introduction/)
 - [Configuration](https://atoom74.github.io/esphome-bthome/configuration/basic-setup/)
