@@ -91,15 +91,14 @@ jobs:
           echo '```' >> $GITHUB_STEP_SUMMARY
           grep -E "(RAM|ROM|Memory)" build.log | tail -5 >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
-  validate-min-version:
-    name: Validate ${{ matrix.config }} on minimum ESPHome
+  validate-config:
+    name: Validate ${{ matrix.config }} on ESPHome ${{ matrix.esphome }}
     runs-on: ubuntu-latest
-    env:
-      # Keep in sync with "Minimum ESPHome version" in README.md
-      MIN_ESPHOME_VERSION: "2026.7.0"
     strategy:
       fail-fast: false
       matrix:
+        # Keep the minimum in sync with "Minimum ESPHome version" in README.md
+        esphome: ["2026.7.0", "latest"]
         config:
           - cpu_temp_esp32.yaml
           - cpu_temp_esp32_nimble.yaml
@@ -124,4 +123,8 @@ jobs:
           wifi_password: "ci-dummy-password"
           EOF
       - name: Validate ${{ matrix.config }}
-        run: pipx run --spec "esphome==${MIN_ESPHOME_VERSION}" esphome config ${{ matrix.config }}
+        env:
+          ESPHOME_VERSION: ${{ matrix.esphome }}
+        run: |
+          if [ "$ESPHOME_VERSION" = "latest" ]; then SPEC=esphome; else SPEC="esphome==$ESPHOME_VERSION"; fi
+          pipx run --spec "$SPEC" esphome config ${{ matrix.config }}
