@@ -13,7 +13,7 @@
     "@astrojs/starlight": "^0.41.6",
     "astro": "^7.1.6",
     "astro-mermaid": "^2.1.0",
-    "sharp": "^0.35.3",
+    "sharp": "^0.35.6",
     "starlight-theme-next": "^0.4.0"
   }
 }
