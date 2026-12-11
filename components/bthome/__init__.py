@@ -22,7 +22,7 @@ from esphome.const import (
 )
 from esphome.core import CORE, TimePeriod
 
-CODEOWNERS = ["@esphome/core"]
+CODEOWNERS = ["@AToom74"]
 
 # Dependencies ensure USE_SENSOR and USE_BINARY_SENSOR are defined
 # These are optional - only loaded if used in the config

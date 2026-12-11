@@ -23,7 +23,7 @@ from esphome import automation
 from esphome.core import CORE
 from esphome.components.esp32 import add_idf_sdkconfig_option, include_builtin_idf_component
 
-CODEOWNERS = ["@esphome/core"]
+CODEOWNERS = ["@AToom74"]
 AUTO_LOAD = ["sensor", "binary_sensor", "text_sensor"]
 
 # BLE stack options

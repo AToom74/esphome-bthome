@@ -8,10 +8,10 @@ esphome:
 
 esp32:
   board: seeed_xiao_esp32s3
+  cpu_frequency: 80MHZ
   framework:
     type: esp-idf
     sdkconfig_options:
-      CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_80: y
       # Increase NimBLE host task stack size (default is 4096)
       CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE: "8192"
 
