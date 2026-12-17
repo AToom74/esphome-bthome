@@ -43,6 +43,7 @@ The component consists of:
 - `components/bthome/__init__.py` - ESPHome config schema, sensor type definitions, platform detection
 - `components/bthome/bthome.h` - C++ header with platform-specific BLE includes (ESP-IDF vs Zephyr)
 - `components/bthome/bthome.cpp` - BLE advertising implementation, AES-CCM encryption
+- `components/bthome/bthome_aes_ccm.h` - self-contained AES-128-CCM, shared verbatim with `bthome_receiver` (kept in sync by `tests/test_aes_ccm.py`)
 
 Key design points:
 - Compile-time allocation via `StaticVector` sized by config (BTHOME_MAX_MEASUREMENTS defines)
@@ -89,4 +90,4 @@ bthome:
 | Framework | ESP-IDF | Zephyr |
 | TX Power | -12 to 9 dBm (8 levels) | -40 to 8 dBm (14 levels) |
 | BLE Stack | esp_gap_ble_api | Zephyr BT |
-| Encryption | mbedtls AES-CCM | tinycrypt AES-CCM |
+| Encryption | built-in AES-CCM (`bthome_aes_ccm.h`) | built-in AES-CCM (`bthome_aes_ccm.h`) |
