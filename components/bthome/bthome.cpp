@@ -1,4 +1,5 @@
 #include "bthome.h"
+#include "bthome_aes_ccm.h"
 #include "esphome/core/log.h"
 #include "esphome/core/version.h"
 
@@ -17,22 +18,16 @@
     #include "host/util/util.h"
     #include <esp_bt.h>
     #include <nvs_flash.h>
-    // NimBLE uses tinycrypt for encryption
-    #include "tinycrypt/ccm_mode.h"
-    #include "tinycrypt/constants.h"
   #else
     #include <esp_bt_device.h>
     #include <esp_bt_main.h>
     #include <esp_gap_ble_api.h>
     #include "esphome/core/hal.h"
-    #include "mbedtls/ccm.h"
   #endif
 #endif
 
 #ifdef USE_NRF52
 #include <zephyr/kernel.h>
-#include <tinycrypt/ccm_mode.h>
-#include <tinycrypt/constants.h>
 #endif
 
 namespace esphome {
@@ -969,70 +964,12 @@ bool BTHome::encrypt_payload_(const uint8_t *plaintext, size_t plaintext_len, ui
   nonce[11] = (this->counter_ >> 16) & 0xFF;
   nonce[12] = (this->counter_ >> 24) & 0xFF;
 
-#ifdef USE_ESP32
-  #ifdef USE_BTHOME_NIMBLE
-  // NimBLE: Use tinycrypt for encryption (smaller footprint)
-  struct tc_ccm_mode_struct ctx;
-  struct tc_aes_key_sched_struct sched;
-
-  if (tc_aes128_set_encrypt_key(&sched, this->encryption_key_.data()) != TC_CRYPTO_SUCCESS) {
-    ESP_LOGE(TAG, "Failed to set AES key");
-    return false;
-  }
-
-  if (tc_ccm_config(&ctx, &sched, nonce, sizeof(nonce), 4) != TC_CRYPTO_SUCCESS) {
-    ESP_LOGE(TAG, "Failed to configure CCM");
-    return false;
-  }
-
-  if (tc_ccm_generation_encryption(ciphertext, plaintext_len + 4, nullptr, 0,
-                                    plaintext, plaintext_len, &ctx) != TC_CRYPTO_SUCCESS) {
+  // AES-128-CCM with a 4-byte MIC appended after the ciphertext
+  if (!bthome_crypto::aes_ccm_encrypt(this->encryption_key_.data(), nonce, sizeof(nonce), plaintext, plaintext_len,
+                                      ciphertext, ciphertext + plaintext_len, 4)) {
     ESP_LOGE(TAG, "CCM encryption failed");
     return false;
   }
-  #else
-  // Bluedroid: Use mbedtls for encryption
-  mbedtls_ccm_context ctx;
-  mbedtls_ccm_init(&ctx);
-
-  int ret = mbedtls_ccm_setkey(&ctx, MBEDTLS_CIPHER_ID_AES, this->encryption_key_.data(), 128);
-  if (ret != 0) {
-    ESP_LOGE(TAG, "mbedtls_ccm_setkey failed: %d", ret);
-    mbedtls_ccm_free(&ctx);
-    return false;
-  }
-
-  ret = mbedtls_ccm_encrypt_and_tag(&ctx, plaintext_len, nonce, sizeof(nonce), nullptr, 0,
-                                     plaintext, ciphertext, ciphertext + plaintext_len, 4);
-  mbedtls_ccm_free(&ctx);
-
-  if (ret != 0) {
-    ESP_LOGE(TAG, "mbedtls_ccm_encrypt_and_tag failed: %d", ret);
-    return false;
-  }
-  #endif
-#endif
-
-#ifdef USE_NRF52
-  struct tc_ccm_mode_struct ctx;
-  struct tc_aes_key_sched_struct sched;
-
-  if (tc_aes128_set_encrypt_key(&sched, this->encryption_key_.data()) != TC_CRYPTO_SUCCESS) {
-    ESP_LOGE(TAG, "Failed to set AES key");
-    return false;
-  }
-
-  if (tc_ccm_config(&ctx, &sched, nonce, sizeof(nonce), 4) != TC_CRYPTO_SUCCESS) {
-    ESP_LOGE(TAG, "Failed to configure CCM");
-    return false;
-  }
-
-  if (tc_ccm_generation_encryption(ciphertext, plaintext_len + 4, nullptr, 0,
-                                    plaintext, plaintext_len, &ctx) != TC_CRYPTO_SUCCESS) {
-    ESP_LOGE(TAG, "CCM encryption failed");
-    return false;
-  }
-#endif
 
   *ciphertext_len = plaintext_len + 4;
   return true;
