@@ -215,10 +215,6 @@ With a 400mAh battery and 5-minute sleep intervals, expect 6-12 months of batter
 
 ## Troubleshooting
 
-### Build fails with "tinycrypt not found"
-
-Ensure you're using the latest component version. The component automatically enables tinycrypt for encryption support.
-
 ### Pins not working
 
 Use numeric pin references, not GPIO names:

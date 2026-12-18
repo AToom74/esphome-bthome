@@ -1,6 +1,6 @@
 #include "bthome_receiver.h"
 #include "esphome/core/log.h"
-#include "mbedtls/ccm.h"
+#include "bthome_aes_ccm.h"
 
 #include <cstring>
 #include <cmath>
@@ -780,22 +780,10 @@ bool BTHomeDevice::decrypt_payload_(const uint8_t *ciphertext, size_t ciphertext
     return false;
   }
 
-  mbedtls_ccm_context ctx;
-  mbedtls_ccm_init(&ctx);
-
-  int ret = mbedtls_ccm_setkey(&ctx, MBEDTLS_CIPHER_ID_AES, this->encryption_key_.data(), 128);
-  if (ret != 0) {
-    ESP_LOGE(TAG, "mbedtls_ccm_setkey failed: %d", ret);
-    mbedtls_ccm_free(&ctx);
-    return false;
-  }
-
-  ret = mbedtls_ccm_auth_decrypt(&ctx, ciphertext_len, nonce, sizeof(nonce), nullptr, 0, ciphertext, plaintext, mic,
-                                  4);
-  mbedtls_ccm_free(&ctx);
-
-  if (ret != 0) {
-    ESP_LOGE(TAG, "mbedtls_ccm_auth_decrypt failed: %d", ret);
+  // AES-128-CCM with a 4-byte MIC
+  if (!bthome_crypto::aes_ccm_decrypt(this->encryption_key_.data(), nonce, sizeof(nonce), ciphertext, ciphertext_len,
+                                      plaintext, mic, 4)) {
+    ESP_LOGE(TAG, "Decryption failed (wrong key or tampered packet)");
     return false;
   }
 

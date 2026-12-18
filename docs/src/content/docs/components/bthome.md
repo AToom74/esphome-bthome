@@ -61,7 +61,6 @@ Actual measurements from CPU temperature sensor example on ESP32-S3:
 | Broadcasting | Yes | Yes | - |
 | Scanning | Yes | No | - |
 | Connections | Yes | No | - |
-| Encryption Library | mbedtls | tinycrypt | ~7KB |
 | Compatible with esp32_ble | Yes | No | - |
 | Compatible with bluetooth_proxy | Yes | No | - |
 | Best For | Multi-function BLE | Broadcast-only sensors | - |
@@ -354,8 +353,8 @@ bthome:
       advertise_immediately: true  # Instant updates on motion
 ```
 
-:::note[Encryption with NimBLE]
-NimBLE uses **tinycrypt** for AES-CCM encryption instead of mbedtls, providing the same security with a smaller code footprint (saves an additional ~7KB).
+:::note[Encryption]
+Encryption uses a small built-in AES-128-CCM implementation on every platform and BLE stack, so it does not depend on mbedtls or tinycrypt and works with both ESP-IDF 5 and 6.
 :::
 
 ## Migration Guide
