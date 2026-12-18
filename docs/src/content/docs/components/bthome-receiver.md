@@ -365,7 +365,7 @@ binary_sensor:
 
 :::note
 The component automatically handles replay protection by tracking packet counters for encrypted devices.
-Decryption uses the same built-in AES-128-CCM implementation as the `bthome` component, so it works with both Bluedroid and NimBLE on ESP-IDF 5 and 6. See [Encryption](../../configuration/encryption/#implementation).
+Decryption uses the same built-in AES-128-CCM implementation as the `bthome` component, so it works with both Bluedroid and NimBLE on ESP-IDF 5 and 6. See [Encryption](/esphome-bthome/configuration/encryption/#implementation).
 :::
 
 ## Event Triggers
@@ -614,4 +614,4 @@ sensor:
 
 - [BTHome Protocol Specification](https://bthome.io/) - Official BTHome documentation
 - [ESP32 BLE Tracker Component](https://esphome.io/components/esp32_ble_tracker.html) - ESPHome BLE tracker documentation
-- [BTHome Broadcaster Component](/configuration/basic-setup) - Broadcast BTHome advertisements
+- [BTHome Broadcaster Component](/esphome-bthome/configuration/basic-setup/) - Broadcast BTHome advertisements

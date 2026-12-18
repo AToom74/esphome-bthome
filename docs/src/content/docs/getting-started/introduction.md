@@ -66,5 +66,5 @@ The component:
 
 ## Next Steps
 
-- [Installation](/getting-started/installation) - Add the component to your project
-- [Quick Start](/getting-started/quick-start) - Get up and running in minutes
+- [Installation](/esphome-bthome/getting-started/installation/) - Add the component to your project
+- [Quick Start](/esphome-bthome/getting-started/quick-start/) - Get up and running in minutes

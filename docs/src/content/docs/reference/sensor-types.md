@@ -141,5 +141,5 @@ bthome:
 
 ## See Also
 
-- [Binary Sensor Types](/reference/binary-sensor-types) - Binary sensor reference
-- [Sensors Configuration](/configuration/sensors) - How to configure sensors
+- [Binary Sensor Types](/esphome-bthome/reference/binary-sensor-types/) - Binary sensor reference
+- [Sensors Configuration](/esphome-bthome/configuration/sensors/) - How to configure sensors

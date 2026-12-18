@@ -7,6 +7,11 @@ on:
     paths:
       - 'docs/**'
       - '.github/workflows/deploy-docs.yml'
+  pull_request:
+    branches: ["main"]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -15,8 +20,10 @@ permissions:
   pages: write
   id-token: write
 
+# Deploys share one group; pull requests only build, in their own group,
+# so they never cancel a running deployment.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('docs-pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 # Default to bash
@@ -38,6 +45,7 @@ jobs:
           bun-version: latest
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         id: pages
         uses: actions/configure-pages@v6
 
@@ -49,13 +57,19 @@ jobs:
         working-directory: ./docs
         run: bun run build
 
+      - name: Check internal links
+        working-directory: ./docs
+        run: bun run check-links
+
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./docs/dist
 
   # Deployment job
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

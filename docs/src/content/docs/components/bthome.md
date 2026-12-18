@@ -453,7 +453,7 @@ esp32:
 
 ## See Also
 
-- [ESP32 Platform](/platforms/esp32) - ESP32-specific configuration
-- [Basic Setup](/configuration/basic-setup) - General BTHome configuration
-- [Encryption](/configuration/encryption) - Securing your sensor data
-- [Power Saving](/configuration/power-saving) - Battery optimization techniques
+- [ESP32 Platform](/esphome-bthome/platforms/esp32/) - ESP32-specific configuration
+- [Basic Setup](/esphome-bthome/configuration/basic-setup/) - General BTHome configuration
+- [Encryption](/esphome-bthome/configuration/encryption/) - Securing your sensor data
+- [Power Saving](/esphome-bthome/configuration/power-saving/) - Battery optimization techniques

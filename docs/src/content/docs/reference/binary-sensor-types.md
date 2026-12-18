@@ -241,5 +241,5 @@ The meaning depends on the sensor type. For example:
 
 ## See Also
 
-- [Sensor Types](/reference/sensor-types) - Analog sensor reference
-- [Binary Sensors Configuration](/configuration/binary-sensors) - How to configure binary sensors
+- [Sensor Types](/esphome-bthome/reference/sensor-types/) - Analog sensor reference
+- [Binary Sensors Configuration](/esphome-bthome/configuration/binary-sensors/) - How to configure binary sensors

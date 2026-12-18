@@ -72,8 +72,6 @@ When adding an encrypted BTHome device in Home Assistant:
 3. Click **Configure**
 4. Enter the same encryption key you used in ESPHome
 
-![Home Assistant BTHome encryption setup](/images/ha-bthome-encryption.png)
-
 ## Complete Example
 
 ### ESP32 with Encryption
