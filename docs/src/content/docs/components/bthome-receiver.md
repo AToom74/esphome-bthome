@@ -365,6 +365,7 @@ binary_sensor:
 
 :::note
 The component automatically handles replay protection by tracking packet counters for encrypted devices.
+Decryption uses the same built-in AES-128-CCM implementation as the `bthome` component, so it works with both Bluedroid and NimBLE on ESP-IDF 5 and 6. See [Encryption](../../configuration/encryption/#implementation).
 :::
 
 ## Event Triggers
@@ -599,6 +600,8 @@ sensor:
 - Verify the encryption key matches the broadcasting device (32 hex characters)
 - Check that the key is correctly formatted (no spaces or dashes)
 - Ensure the device is broadcasting with encryption enabled (device info byte should be 0x41)
+- `Decryption failed (wrong key or tampered packet)` in the log: the key does not match the sender, or the packet was corrupted. The packet is discarded.
+- `Counter not increased (replay attack?)` in the log: the sender restarted and its packet counter began again at 0. Restart the receiver to accept it again.
 
 ### Missing sensor values
 

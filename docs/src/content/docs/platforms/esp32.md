@@ -56,6 +56,8 @@ esp32:
 Arduino framework is not supported. You must use ESP-IDF.
 :::
 
+Both ESP-IDF 5 and ESP-IDF 6 work. ESPHome 2026.12 and newer use ESP-IDF 6 by default. Encryption uses a built-in AES-128-CCM implementation, so it doesn't depend on the mbedTLS version that ships with ESP-IDF (see [Encryption](../../configuration/encryption/#implementation)).
+
 ## BLE Stack Options
 
 ESP32 supports two BLE stacks:

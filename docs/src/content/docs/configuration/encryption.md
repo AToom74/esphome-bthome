@@ -160,21 +160,47 @@ bthome:
 
 ## Technical Details
 
-BTHome uses AES-128-CCM encryption with:
-- **Key size**: 128 bits (16 bytes)
-- **Nonce**: MAC address + packet counter
-- **MIC**: 4-byte message integrity code
-- **Counter**: Prevents replay attacks
+BTHome v2 encrypts the measurement data with AES-128-CCM:
 
-The encrypted packet structure:
+- **Key**: 128 bits (16 bytes), the `encryption_key` from your configuration
+- **Nonce** (13 bytes): MAC address (6) + service UUID `0xFCD2` (2) + device info byte (1) + packet counter (4)
+- **MIC**: 4-byte message integrity code (the CCM authentication tag)
+- **Counter**: increases with every advertisement, so each packet uses a unique nonce
+
+The service data of an encrypted advertisement looks like this:
 
 ```mermaid
+---
+config:
+  packet:
+    showBits: false
+    bitWidth: 64
+    rowHeight: 40
+---
 packet-beta
-  0-7: "Device Info"
-  8-39: "Counter (4B)"
-  40-71: "Encrypted Data"
-  72-103: "MIC (4B)"
+  0-1: "Device info (1B)"
+  2-7: "Encrypted data (N bytes)"
+  8-10: "Counter (4B)"
+  11-13: "MIC (4B)"
 ```
+
+The device info byte is `0x41` for encrypted advertisements (`0x45` for trigger-based devices). The counter and MIC are sent unencrypted, after the encrypted data.
+
+### Implementation
+
+The `bthome` and `bthome_receiver` components share a small, self-contained AES-128-CCM implementation (`bthome_aes_ccm.h`). Encryption therefore works the same way on every supported platform and BLE stack:
+
+| Platform | BLE stack | Encryption |
+|----------|-----------|------------|
+| ESP32 (ESP-IDF 5 and 6) | Bluedroid | built-in AES-128-CCM |
+| ESP32 (ESP-IDF 5 and 6) | NimBLE | built-in AES-128-CCM |
+| nRF52 (Zephyr) | Zephyr BT | built-in AES-128-CCM |
+
+It does not depend on mbedTLS or tinycrypt, so it is not affected when ESP-IDF or the nRF Connect SDK change their crypto libraries. ESP-IDF 6, for example, no longer provides the mbedTLS CCM API that earlier versions of this component used. A BTHome payload is only a few dozen bytes, so software AES has no noticeable cost. The implementation is tested against a reference AES-CCM implementation, including rejection of tampered packets.
+
+:::note[Upgrading from an older version]
+Older versions of the component used mbedTLS on ESP32 (Bluedroid) and tinycrypt on NimBLE and nRF52. The packet format and keys are unchanged, so existing devices and Home Assistant setups keep working without reconfiguration.
+:::
 
 ## Troubleshooting
 
@@ -189,3 +215,7 @@ packet-beta
 - Ensure `encryption_key` is set in your configuration
 - Recompile and reflash the device
 - The device info byte should show encryption enabled (bit 0 set)
+
+### `bthome_receiver` stops accepting packets after the sender restarts
+
+The sender keeps its packet counter in RAM, so it starts again at 0 after a reboot or power cycle. `bthome_receiver` rejects packets whose counter is not higher than the last one it accepted (replay protection) and logs `Counter not increased (replay attack?)`. Restart the receiver to accept the sender again.
