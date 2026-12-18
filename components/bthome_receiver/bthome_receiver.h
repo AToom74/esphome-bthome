@@ -222,6 +222,7 @@ class BTHomeDevice : public Parented<BTHomeReceiverHub> {
   bool encryption_enabled_{false};
   std::array<uint8_t, AES_KEY_SIZE> encryption_key_{};
   uint32_t last_counter_{0};
+  bool has_counter_{false};  // false until the first packet is accepted, so counter 0 is valid
 
   // Deduplication - store last received service data to skip duplicate packets
   std::vector<uint8_t> last_service_data_;

@@ -6,6 +6,7 @@
 #if defined(USE_ESP32) || defined(USE_NRF52)
 
 #include <algorithm>
+#include <cinttypes>
 #include <cstring>
 #include <cmath>
 
@@ -88,8 +89,46 @@ float BTHome::get_setup_priority() const {
 #endif
 }
 
+// Counters are reserved in flash in blocks, so a restart continues after the
+// last reserved block instead of reusing counters. One flash write per block
+// (and one per boot) keeps wear low.
+static const uint32_t COUNTER_BLOCK_SIZE = 1024;
+static const uint32_t COUNTER_PREF_HASH = 0x4254434E;  // "BTCN"
+
+void BTHome::restore_counter_() {
+  this->counter_pref_ = global_preferences->make_preference<uint32_t>(COUNTER_PREF_HASH, true);
+  uint32_t stored = 0;
+  if (this->counter_pref_.load(&stored)) {
+    // Every counter below the stored value may have been sent before the restart.
+    this->counter_ = stored;
+    ESP_LOGD(TAG, "Restored packet counter: %" PRIu32, this->counter_);
+  } else {
+    ESP_LOGD(TAG, "No stored packet counter, starting at 0");
+  }
+  this->reserve_counter_block_();
+}
+
+bool BTHome::reserve_counter_block_() {
+  uint32_t until = this->counter_ + COUNTER_BLOCK_SIZE;
+  if (until < this->counter_)
+    until = UINT32_MAX;  // the 32-bit counter is nearly exhausted; don't wrap
+  // Persist the reservation before any counter in it is used, so a crash or
+  // power loss can never lead to a counter being sent twice.
+  if (!this->counter_pref_.save(&until) || !global_preferences->sync()) {
+    ESP_LOGW(TAG, "Failed to store packet counter; it may repeat after a restart");
+    this->counter_reserved_until_ = until;
+    return false;
+  }
+  this->counter_reserved_until_ = until;
+  ESP_LOGV(TAG, "Reserved packet counters up to %" PRIu32, until);
+  return true;
+}
+
 void BTHome::setup() {
   ESP_LOGD(TAG, "Setting up BTHome...");
+
+  if (this->encryption_enabled_)
+    this->restore_counter_();
 
 #ifdef USE_ESP32
   #ifdef USE_BTHOME_NIMBLE
@@ -474,6 +513,9 @@ void BTHome::build_advertisement_data_() {
 
     uint8_t ciphertext[MAX_BLE_ADVERTISEMENT_SIZE];
     size_t ciphertext_len = 0;
+
+    if (this->counter_ >= this->counter_reserved_until_)
+      this->reserve_counter_block_();
 
     if (this->encrypt_payload_(plaintext, measurement_len, ciphertext, &ciphertext_len)) {
       size_t actual_ciphertext_len = ciphertext_len - 4;
