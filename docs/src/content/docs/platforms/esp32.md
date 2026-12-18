@@ -56,6 +56,8 @@ esp32:
 Arduino framework is not supported. You must use ESP-IDF.
 :::
 
+Both ESP-IDF 5 and ESP-IDF 6 work. ESPHome 2026.12 and newer use ESP-IDF 6 by default. Encryption uses a built-in AES-128-CCM implementation, so it doesn't depend on the mbedTLS version that ships with ESP-IDF (see [Encryption](/esphome-bthome/configuration/encryption/#implementation)).
+
 ## BLE Stack Options
 
 ESP32 supports two BLE stacks:
@@ -63,7 +65,7 @@ ESP32 supports two BLE stacks:
 - **Bluedroid** (default) - Full-featured BLE stack, compatible with other ESPHome BLE components
 - **NimBLE** - Lightweight alternative that saves ~170KB flash and ~100KB RAM
 
-For broadcast-only sensors, NimBLE offers significant memory savings. See the [BTHome Component](/components/bthome) documentation for detailed comparison and configuration.
+For broadcast-only sensors, NimBLE offers significant memory savings. See the [BTHome Component](/esphome-bthome/components/bthome/) documentation for detailed comparison and configuration.
 
 ```yaml
 bthome:
@@ -226,5 +228,5 @@ bthome:
 
 ## See Also
 
-- [nRF52 Platform](/platforms/nrf52) - For ultra-low-power applications
-- [Basic Setup](/configuration/basic-setup) - General configuration options
+- [nRF52 Platform](/esphome-bthome/platforms/nrf52/) - For ultra-low-power applications
+- [Basic Setup](/esphome-bthome/configuration/basic-setup/) - General configuration options

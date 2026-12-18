@@ -234,6 +234,6 @@ pin: GPIO4
 
 ## See Also
 
-- [ESP32 Platform](/platforms/esp32) - Alternative platform
-- [Encryption](/configuration/encryption) - Secure your sensor data
-- [Basic Setup](/configuration/basic-setup) - General configuration options
+- [ESP32 Platform](/esphome-bthome/platforms/esp32/) - Alternative platform
+- [Encryption](/esphome-bthome/configuration/encryption/) - Secure your sensor data
+- [Basic Setup](/esphome-bthome/configuration/basic-setup/) - General configuration options

@@ -35,7 +35,10 @@ cd docs
 bun install                # Install dependencies
 bun run dev                # Development server
 bun run build              # Build for production
+bun run check-links        # After a build: check all internal links in dist/
 ```
+
+The site is served under the `/esphome-bthome` base path. Internal links in Markdown must include it, e.g. `[Encryption](/esphome-bthome/configuration/encryption/)`. A plain `/configuration/...` link 404s on GitHub Pages. `check-links` (also run in CI) catches this.
 
 ## BTHome Component Architecture
 

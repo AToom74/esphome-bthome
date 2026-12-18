@@ -28,7 +28,7 @@ bthome:
 | `min_interval` | Time | `1s` | Minimum advertising interval (1s - 10240ms) |
 | `max_interval` | Time | `1s` | Maximum advertising interval (1s - 10240ms) |
 | `tx_power` | Integer | `0` | Transmit power in dBm |
-| `ble_stack` | String | `bluedroid` | ESP32 only: `bluedroid` or `nimble` (see [BTHome Component](/components/bthome)) |
+| `ble_stack` | String | `bluedroid` | ESP32 only: `bluedroid` or `nimble` (see [BTHome Component](/esphome-bthome/components/bthome/)) |
 | `trigger_based` | Boolean | `false` | Mark device as trigger-based (event-driven) |
 | `encryption_key` | String | - | Optional 16-byte encryption key (32 hex chars) |
 | `sensors` | List | - | List of sensor measurements to broadcast |
@@ -114,7 +114,7 @@ Each sensor measurement requires:
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `type` | Yes | BTHome sensor type (see [Sensor Types](/reference/sensor-types)) |
+| `type` | Yes | BTHome sensor type (see [Sensor Types](/esphome-bthome/reference/sensor-types/)) |
 | `id` | Yes | Reference to an ESPHome sensor |
 | `advertise_immediately` | No | Broadcast immediately on value change (default: false) |
 
@@ -136,7 +136,7 @@ Each binary sensor measurement requires:
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `type` | Yes | BTHome binary sensor type (see [Binary Sensor Types](/reference/binary-sensor-types)) |
+| `type` | Yes | BTHome binary sensor type (see [Binary Sensor Types](/esphome-bthome/reference/binary-sensor-types/)) |
 | `id` | Yes | Reference to an ESPHome binary sensor |
 | `advertise_immediately` | No | Broadcast immediately on state change (default: false) |
 
@@ -157,7 +157,7 @@ For binary sensors like motion or door contacts, enable `advertise_immediately: 
 
 ## Next Steps
 
-- [Sensors](/configuration/sensors) - All supported sensor types
-- [Binary Sensors](/configuration/binary-sensors) - All supported binary sensor types
-- [Encryption](/configuration/encryption) - Secure your sensor data
-- [Power Saving](/configuration/power-saving) - Optimize for battery-powered devices
+- [Sensors](/esphome-bthome/configuration/sensors/) - All supported sensor types
+- [Binary Sensors](/esphome-bthome/configuration/binary-sensors/) - All supported binary sensor types
+- [Encryption](/esphome-bthome/configuration/encryption/) - Secure your sensor data
+- [Power Saving](/esphome-bthome/configuration/power-saving/) - Optimize for battery-powered devices

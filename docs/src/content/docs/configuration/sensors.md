@@ -166,5 +166,5 @@ Immediate advertising increases power consumption. Use sparingly for battery-pow
 
 ## See Also
 
-- [Sensor Types Reference](/reference/sensor-types) - Complete list of all supported sensor types
-- [Binary Sensors](/configuration/binary-sensors) - Configure binary sensors
+- [Sensor Types Reference](/esphome-bthome/reference/sensor-types/) - Complete list of all supported sensor types
+- [Binary Sensors](/esphome-bthome/configuration/binary-sensors/) - Configure binary sensors

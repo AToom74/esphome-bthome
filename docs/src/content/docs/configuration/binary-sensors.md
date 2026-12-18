@@ -188,5 +188,5 @@ Without immediate advertising, there could be a delay of several seconds (depend
 
 ## See Also
 
-- [Binary Sensor Types Reference](/reference/binary-sensor-types) - Complete list of all supported types
-- [Sensors](/configuration/sensors) - Configure analog sensors
+- [Binary Sensor Types Reference](/esphome-bthome/reference/binary-sensor-types/) - Complete list of all supported types
+- [Sensors](/esphome-bthome/configuration/sensors/) - Configure analog sensors
