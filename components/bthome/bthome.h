@@ -3,6 +3,7 @@
 #include "esphome/core/defines.h"
 #include "esphome/core/component.h"
 #include "esphome/core/helpers.h"
+#include "esphome/core/preferences.h"
 #ifdef USE_SENSOR
 #include "esphome/components/sensor/sensor.h"
 #endif
@@ -156,7 +157,14 @@ class BTHome : public Component {
   // Encryption
   bool encryption_enabled_{false};
   std::array<uint8_t, 16> encryption_key_{};
+  // Packet counter, part of the AES-CCM nonce. It must never repeat for a key:
+  // a repeated nonce leaks plaintext, and receivers drop packets whose counter
+  // does not increase. It is persisted in blocks (see reserve_counter_block_()).
   uint32_t counter_{0};
+  uint32_t counter_reserved_until_{0};  // counters below this are reserved in flash
+  ESPPreferenceObject counter_pref_;
+  void restore_counter_();
+  bool reserve_counter_block_();
 
   // Packet ID for deduplication (increments only when data changes, not on retransmits)
   uint8_t packet_id_{0};

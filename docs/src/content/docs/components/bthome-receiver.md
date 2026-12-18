@@ -601,7 +601,7 @@ sensor:
 - Check that the key is correctly formatted (no spaces or dashes)
 - Ensure the device is broadcasting with encryption enabled (device info byte should be 0x41)
 - `Decryption failed (wrong key or tampered packet)` in the log: the key does not match the sender, or the packet was corrupted. The packet is discarded.
-- `Counter not increased (replay attack?)` in the log: the sender restarted and its packet counter began again at 0. Restart the receiver to accept it again.
+- `Counter not increased (replay attack?)` in the log: the packet counter went backwards. Current `bthome` senders keep their counter across restarts; a sender with older firmware starts again at 0 after a restart. Update it, or restart the receiver once.
 
 ### Missing sensor values
 

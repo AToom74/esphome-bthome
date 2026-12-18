@@ -163,7 +163,7 @@ BTHome v2 encrypts the measurement data with AES-128-CCM:
 - **Key**: 128 bits (16 bytes), the `encryption_key` from your configuration
 - **Nonce** (13 bytes): MAC address (6) + service UUID `0xFCD2` (2) + device info byte (1) + packet counter (4)
 - **MIC**: 4-byte message integrity code (the CCM authentication tag)
-- **Counter**: increases with every advertisement, so each packet uses a unique nonce
+- **Counter**: increases with every advertisement, so each packet uses a unique nonce. The sender stores it in flash in blocks of 1024, so it keeps increasing across restarts and a nonce is never reused.
 
 The service data of an encrypted advertisement looks like this:
 
@@ -214,6 +214,6 @@ Older versions of the component used mbedTLS on ESP32 (Bluedroid) and tinycrypt 
 - Recompile and reflash the device
 - The device info byte should show encryption enabled (bit 0 set)
 
-### `bthome_receiver` stops accepting packets after the sender restarts
+### `bthome_receiver` rejects packets after the sender restarts
 
-The sender keeps its packet counter in RAM, so it starts again at 0 after a reboot or power cycle. `bthome_receiver` rejects packets whose counter is not higher than the last one it accepted (replay protection) and logs `Counter not increased (replay attack?)`. Restart the receiver to accept the sender again.
+The receiver drops packets whose counter is not higher than the last one it accepted (replay protection) and logs `Counter not increased (replay attack?)`. The sender stores its packet counter in flash, so it keeps increasing across restarts. Senders running firmware from before this was added start again at 0 after a restart. Update them, or restart the receiver once.

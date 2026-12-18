@@ -710,7 +710,7 @@ bool BTHomeDevice::parse_advertisement(const std::vector<uint8_t> &service_data)
     ESP_LOGV(TAG, "Counter: %u, last counter: %u", counter, this->last_counter_);
 
     // Validate counter (replay protection)
-    if (counter <= this->last_counter_) {
+    if (this->has_counter_ && counter <= this->last_counter_) {
       ESP_LOGW(TAG, "Counter not increased (replay attack?): %u <= %u", counter, this->last_counter_);
       return false;
     }
@@ -736,6 +736,7 @@ bool BTHomeDevice::parse_advertisement(const std::vector<uint8_t> &service_data)
 
     // Update last counter after successful decryption
     this->last_counter_ = counter;
+    this->has_counter_ = true;
 
     payload_data = decrypted_buffer;
     payload_len = plaintext_len;
