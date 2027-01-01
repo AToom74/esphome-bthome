@@ -11,10 +11,10 @@
     "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.14",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.5",
     "astro-mermaid": "^2.2.2",
     "sharp": "^0.35.6",
-    "starlight-theme-next": "^0.5.1"
+    "starlight-theme-next": "^0.6.0"
   }
 }
